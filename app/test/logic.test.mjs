@@ -69,7 +69,7 @@ try {
   const digestPage = pages[pages.length - 1];
   check('digest page is a list', digestPage.kind === 'list', JSON.stringify(digestPage).slice(0, 120));
   check('digest lists 4 messages + refresh row', digestPage.items.length === 5, `items=${digestPage.items.length}`);
-  check('all rows <= 64 chars', digestPage.items.every((i) => i.label.length <= 64));
+  check('all rows <= 63 UTF-8 bytes', digestPage.items.every((i) => new TextEncoder().encode(i.label).length <= 63));
   const qIndex = digestPage.items.findIndex((i) => i.label.includes('Invoice'));
   check('question row exists and is marked', qIndex >= 0 && digestPage.items[qIndex].label.startsWith('>'), digestPage.items[qIndex]?.label);
 

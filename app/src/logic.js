@@ -11,7 +11,7 @@
  * and the preview runs in any browser with zero build step.
  */
 
-const LIST_ITEM_MAX = 64; // list rows stay single-line and glanceable
+const LIST_ITEM_MAX = 63; // bytes: firmware/simulator cap list item text at 63 bytes
 const WRAP_WIDTH = 38; // chars per line on the 576px text canvas
 
 export function wrapText(text, width = WRAP_WIDTH) {
@@ -30,10 +30,23 @@ export function wrapText(text, width = WRAP_WIDTH) {
   return lines.length ? lines : [''];
 }
 
+const utf8Len = (s) => new TextEncoder().encode(s).length;
+
+/** Truncate so the UTF-8 byte length stays within maxBytes (never splits a character). */
+function truncateBytes(str, maxBytes) {
+  if (utf8Len(str) <= maxBytes) return str;
+  let out = '';
+  for (const ch of str) {
+    if (utf8Len(out + ch) > maxBytes - 3) break;
+    out += ch;
+  }
+  return `${out}...`;
+}
+
 function listLabel(item) {
   const prefix = item.needsReply ? '> ' : '';
   const raw = `${prefix}${item.senderName}: ${item.preview}`;
-  return raw.length > LIST_ITEM_MAX ? `${raw.slice(0, LIST_ITEM_MAX - 3)}...` : raw;
+  return truncateBytes(raw, LIST_ITEM_MAX);
 }
 
 /**
