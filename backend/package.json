@@ -1,0 +1,1 @@
+{"description":"GlanceGram backend: receives Telegram bot updates, serves the G2 digest, drafts replies, sends approved replies.","engines":{"node":">=18"},"license":"MIT","name":"glancegram-backend","private":true,"scripts":{"start":"node src/server.mjs","test":"node test/e2e.mjs"},"type":"module","version":"0.1.0"}

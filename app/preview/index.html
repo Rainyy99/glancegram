@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GlanceGram — G2 browser preview (576×288)</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0; min-height: 100vh; background: #0b0e0c; color: #cfe8d4;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        display: flex; flex-direction: column; align-items: center; gap: 14px;
+        padding: 28px 12px; box-sizing: border-box;
+      }
+      h1 { font-size: 16px; margin: 0; font-weight: 600; }
+      p.hint { margin: 0; font-size: 12px; color: #8fae97; max-width: 640px; text-align: center; line-height: 1.5; }
+      /* The glasses screen: exactly 576x288, monochrome green like the G2. */
+      #screen {
+        width: 576px; height: 288px; flex: none;
+        background: #02140a; color: #46ff7d;
+        border: 2px solid #1d5c34; border-radius: 10px;
+        box-shadow: 0 0 42px rgba(30, 255, 120, 0.12) inset;
+        padding: 10px 12px; box-sizing: border-box;
+        cursor: pointer; user-select: none; overflow: hidden;
+      }
+      #screen-title {
+        font-size: 15px; font-weight: 700; letter-spacing: 0.4px;
+        border-bottom: 1px solid #14522a; padding-bottom: 6px; margin-bottom: 8px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      #screen-body { font-size: 14px; line-height: 1.45; }
+      .row {
+        padding: 5px 6px; border: 1px solid transparent; border-radius: 4px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .row:hover { border-color: #46ff7d; background: rgba(70, 255, 125, 0.07); }
+      .textpage { white-space: pre-wrap; word-break: break-word; }
+      .controls { display: flex; gap: 8px; }
+      button {
+        background: #10241a; color: #cfe8d4;
+        border: 1px solid #2c5c3e; border-radius: 6px; padding: 7px 14px;
+        font: inherit; font-size: 13px; cursor: pointer;
+      }
+      button:hover { background: #173723; }
+      #status { font-size: 12px; color: #8fae97; max-width: 640px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <h1>GlanceGram — Even G2 browser preview</h1>
+    <p class="hint">
+      The frame below is exactly 576×288, like one G2 eye display.
+      Click a row to open it · click a text page to tap · double-click to go back.
+      This preview runs the same UI logic as the glasses app (src/logic.js) —
+      it is a mock of the display, not the Even Hub simulator.
+    </p>
+    <div id="screen">
+      <div id="screen-title">GlanceGram</div>
+      <div id="screen-body"></div>
+    </div>
+    <div class="controls">
+      <button id="btn-tap" type="button">Tap</button>
+      <button id="btn-double" type="button">Double-tap</button>
+      <button id="btn-refresh" type="button">Refresh</button>
+    </div>
+    <div id="status">connecting…</div>
+    <script type="module" src="./preview.js"></script>
+  </body>
+</html>

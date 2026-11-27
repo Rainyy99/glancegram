@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.ehpk
+.env
+backend/data/
+.DS_Store
+backend/data-live/
+backend/logs/
